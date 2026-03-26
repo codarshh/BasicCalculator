@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .ro {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 10px 0px 10px;
+            /* margin: 10px 0px 10px 0px; */
+            gap: 10px;
+            border: none;
+        }
+
+        .btn {
+            padding: 20px;
+            margin: 10px;
+            border-radius: 18%;
+            font-size: 20px;
+            cursor: pointer;
+        }
+.number{
+    background-color: #3A3A4A;
+    color: #DDA0DD;
+}
+.sym{
+    color: #3A3A4A;
+    background-color: #DDA0DD;
+    font-weight: 300;
+}
+
+
+
+.input{
+    padding: 20px;
+    margin: 10px;
+    background-color: rgba(153, 50, 204, 0.232);
+    color: rgb(95, 9, 95);
+    font-size: 25px;
+    border: 8px solid rgba(95, 9, 95, 0.522);
+    border-radius: 12px;
+
+
+
+}
+.qwe{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+        border: 2px solid black;
+    border: 5px;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <h1> CALCULATOR </h1>
+<div class="qwe">
+    <input type="text" class="input"> 
+</div>
+    <div id="row0" class="ro">
+        <button class="btn sym">C</button>
+        <button class="btn sym">()</button>
+        <button class="btn sym">%</button>
+        <button class="btn sym">-</button>
+    </div>
+
+    <div id="row1" class="ro">
+        <button class="btn number">7</button>
+        <button class="btn number">8</button>
+        <button class="btn number">9</button>
+        <button class="btn sym">*</button>
+    </div>
+
+    <div id="row2" class="ro">
+        <button class="btn number">4</button>
+        <button class="btn number">5</button>
+        <button class="btn number">6</button>
+        <button class="btn sym">/</button>
+    </div>
+
+    <div id="row3" class="ro">
+        <button class="btn number">1</button>
+        <button class="btn number">2</button>
+        <button class="btn number">3</button>
+        <button class="btn sym">+</button>
+    </div>
+
+    <div id="row4" class="ro">
+        <button class="btn sym">+/-</button>
+        <button class="btn number">0</button>
+        <button class="btn sym">.</button>
+        <button class="btn sym">=</button>
+    </div>
+
+
+
+</body>
+
+<script>
+    let string = " ";
+    let buttons = document.querySelectorAll(".btn");
+    buttons.forEach((button)=>{
+        button.addEventListener("click" ,(e) =>{
+            if(button.innerHTML == "="){
+                string = eval(string);
+                document.querySelector('input').value = string;
+            } 
+            else if(button.innerHTML == "C"){
+                string = " "
+                document.querySelector('input').value = string;
+
+            }
+            else{
+            string = string + button.innerHTML;
+            console.log(string);
+            document.querySelector('input').value = string;
+            }
+        });
+    });
+
+</script>
+
+</html>
